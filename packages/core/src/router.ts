@@ -34,6 +34,8 @@ export interface RouterEvents {
   onEscalate?(risk: ContactRisk): void;
   /** The model failed; rules results stay. Call `resume()` to try the model again. */
   onModelError?(err: unknown): void;
+  /** A model call succeeded (clears any earlier error state). */
+  onModelOk?(): void;
   /** Queue length changed (for "checking 3 of 12…" progress). */
   onQueue?(pending: number): void;
 }
@@ -211,6 +213,7 @@ export class Router {
             await this.cache.set(t);
           }
           this.rescore(contactId);
+          this.opts.events?.onModelOk?.();
         } catch (err) {
           this.queue.unshift(...batch);
           this.modelDown = true;

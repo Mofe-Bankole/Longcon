@@ -54,7 +54,8 @@ export function createJudgeModel(ai: AI, cloudModel = DEFAULT_CLOUD_MODEL, opts:
     model: cloudModel,
     systemInstruction: grounded ? JUDGE_SYSTEM : JUDGE_SYSTEM + PLAIN_NOTE,
     ...(grounded ? { tools: [{ googleSearch: {} }] } : {}),
-    generationConfig: { temperature: 0.2 },
+    // Search grounding can't be combined with JSON mode; the plain fallback can, which makes parsing reliable.
+    generationConfig: grounded ? { temperature: 0.2 } : { temperature: 0.2, responseMimeType: 'application/json' },
   });
 }
 
@@ -62,6 +63,8 @@ export function createJudgeModel(ai: AI, cloudModel = DEFAULT_CLOUD_MODEL, opts:
  * Build the redacted pattern summary: the warning signs in order, each with a short quote of the
  * flagged line. Redacted in ONE pass so a person keeps the same placeholder throughout.
  */
+const MAX_SIGNS = 16;
+
 export function judgeSummary(risk: ContactRisk, opts: { names?: string[]; channel?: string } = {}): string {
   const days = Math.max(...risk.timeline.map((e) => e.day), 0) + 1;
   const lines = [
@@ -71,12 +74,17 @@ export function judgeSummary(risk: ContactRisk, opts: { names?: string[]; channe
     'Warning signs, in order (with a short quote of the flagged line):',
   ];
   const seen = new Set<string>();
-  for (const e of risk.timeline) {
+  const unique = risk.timeline.filter((e) => {
     const key = `${e.tactic}:${e.day}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    return seen.has(key) ? false : (seen.add(key), true);
+  });
+  // Keep it short: the first sign of each kind, then the most recent ones, up to MAX_SIGNS, in order.
+  const keep = new Set<(typeof unique)[number]>();
+  const kinds = new Set<string>();
+  for (const e of unique) if (!kinds.has(e.tactic)) (kinds.add(e.tactic), keep.add(e));
+  for (let i = unique.length - 1; i >= 0 && keep.size < MAX_SIGNS; i--) keep.add(unique[i]!);
+  for (const e of unique.filter((x) => keep.has(x)))
     lines.push(`- Day ${e.day + 1}: ${TACTICS[e.tactic].label} (${e.stage}). Quote: "${e.evidence.slice(0, 100)}"`);
-  }
   return redact(lines.join('\n'), opts.names ?? []).text;
 }
 

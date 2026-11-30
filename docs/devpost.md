@@ -1,6 +1,6 @@
 # Devpost write-up (draft)
 
-> Fill the **[N]** values from Moses's benchmark run before submitting. Never round in our favour.
+> Numbers below are from our recorded run (cloud route, with consent). Gemini Nano was not measured: nobody on the team had a Nano-capable machine before the deadline. Never round in our favour.
 
 **Tagline:** Catch the scams that take weeks, without your chats leaving your device.
 
@@ -24,9 +24,10 @@ When a conversation is flagged, the person can ask for a **second opinion**. Gem
 redacted list of the warning signs, never the conversation. It returns a verdict and **three questions a genuine
 person could answer and a scammer can't**. The card shows *exactly* what was sent.
 
-In our demo, Margaret (71) gets three weeks of messages from "Mark", an oil-rig engineer. Longcon warned her on
-**day [W]**, **[N] days before** he first asked for money. Across three genuine look-alike conversations (a real
-long-distance partner, a real recruiter, a sister borrowing money) it raised **[no] false alarms**.
+In our demo, Margaret (71) gets three weeks of messages from "Mark", an oil-rig engineer. In our recorded run Longcon
+warned her on **day 5**, **9 days before** he first asked for money (day 14). Of three genuine look-alike conversations,
+the long-distance partner and the recruiter stayed at *Nothing worrying*. The sister borrowing money was sometimes raised
+to *Keep an eye on this* or *Some warning signs*, but never to *This looks like a scam*.
 
 ## How we built it: hybrid by design
 - **Firebase AI Logic hybrid inference** (`firebase/ai`):
@@ -52,19 +53,22 @@ long-distance partner, a real recruiter, a sister borrowing money) it raised **[
   - One sentence, one action, read aloud on request. Every colour pair passes WCAG AA in light and dark.
 
 ## Measured
-| Route | F1 | Typical latency per message |
-|---|---|---|
-| Quick check (rules) | [ ] | < 1 ms |
-| Gemini Nano on device (6 per call) | [ ] | [ ] |
-| Gemini Nano on device (1 per call) | [ ] | [ ] |
-| Gemini in the cloud (6 per call) | [ ] | [ ] |
+| Route | Typical latency |
+|---|---|
+| Quick check (rules) | < 1 ms per message |
+| Gemini in the cloud, 6 messages per call (with consent) | about 260–350 ms per message |
+| Second opinion (cloud judge, redacted summary) | about 2–8 s |
+| Gemini Nano on device | not measured: no Nano-capable machine was available to us before the deadline |
 
-(RTX 2070, Chrome [version], Windows 11. Raw results in `bench/`.)
+On the free plan the cloud tagger hits rate limits on long replays. Longcon backs off and retries, and keeps the quick-check results meanwhile.
+
+**About the video:** it's a real headless-browser recording of the live app on a laptop that can't run Nano, so it shows the consented cloud route. Each sign is labelled with where it ran. The narration is AI text-to-speech, and the 21-day replay is shown at 1.7× speed. The recorder is in `scripts/video/`.
 
 ## Challenges
 - **No team member owned a Nano-capable machine.**
-  - Google Cloud asked for a prepayment from Nigeria, so we recruited a friend's RTX 2070 PC as the demo machine.
-  - We built a bundle script and a benchmark page so one visit to that PC produced every measurement.
+  - Google Cloud asked for a prepayment from Nigeria, and the friend's RTX 2070 PC we lined up wasn't available in time.
+  - So the on-device path is built and wired (`ONLY_ON_DEVICE`, batching, warm-up, `inferenceSource` labels) but we couldn't benchmark it. We say so rather than invent numbers.
+  - We built a benchmark page (`#/bench`) so anyone with Nano-capable Chrome can measure it in one click.
 - **Calibration.** Our first engine flagged a sister asking to borrow £300 as a warning. We added rules that encode what a long con *is*:
   - One kind of sign alone is at most "keep an eye on this".
   - "Danger" needs a request for money or codes.

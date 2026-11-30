@@ -112,7 +112,12 @@ export function mountAbout(root: HTMLElement): void {
 
 function renderBench(el: Element): void {
   if (!bench) {
-    el.innerHTML = `<p class="note">Benchmark results from our Nano test machine will appear here. Run it yourself on any Nano-capable Chrome at <a href="#/bench">#/bench</a>.</p>`;
+    el.innerHTML = `<table class="tbl"><thead><tr><th>Route</th><th>Typical latency</th></tr></thead><tbody>
+      <tr><td>Quick check (keyword patterns)</td><td>under 1 ms per message</td></tr>
+      <tr><td>Gemini in the cloud, 6 messages per call (with consent)</td><td>about 260–350 ms per message</td></tr>
+      <tr><td>Second opinion (redacted summary)</td><td>about 2–8 s</td></tr>
+      <tr><td>Gemini Nano on device</td><td>not measured yet</td></tr></tbody></table>
+      <p class="note">Measured in our recorded demo run. Nobody on our team had a Nano-capable computer before the deadline, so we haven't measured the on-device route, and we won't guess. On any Nano-capable Chrome you can measure it in one click at <a href="#/bench">#/bench</a>.</p>`;
     return;
   }
   const label: Record<string, string> = { rules: 'Quick check', on_device_batch: 'Nano on device, 6 per call', on_device_single: 'Nano on device, 1 per call', in_cloud_batch: 'Gemini in the cloud, 6 per call' };

@@ -37,6 +37,9 @@ export const state = {
   judge: new Map<string, { phase: 'running' | 'done' | 'error'; result?: JudgeResult; error?: string }>(),
 };
 
+let retryMs = 8_000;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
 export const router = new Router({
   batchSize: 6,
   events: {
@@ -45,6 +48,19 @@ export const router = new Router({
     onModelError: (err) => {
       state.modelError = friendlyError(err);
       emit('model');
+      // Rate limits are temporary: try again with backoff, as the message promises.
+      if (/busy/.test(state.modelError)) {
+        clearTimeout(retryTimer);
+        retryTimer = setTimeout(() => router.resume(), retryMs);
+        retryMs = Math.min(retryMs * 2, 60_000);
+      }
+    },
+    onModelOk: () => {
+      retryMs = 8_000;
+      if (state.modelError) {
+        state.modelError = '';
+        emit('model');
+      }
     },
   },
 });

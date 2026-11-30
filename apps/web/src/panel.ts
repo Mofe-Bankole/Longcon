@@ -110,7 +110,8 @@ function renderOpinion(el: Element, risk: ContactRisk, conv: DemoConversation): 
         <button class="btn btn--primary" data-act="judge">Get a second opinion</button>
       </div>`;
     el.querySelector<HTMLButtonElement>('[data-act=judge]')!.onclick = () =>
-      runJudge(risk, [conv.userName, firstName(conv.contactName)], conv.channels.map((c) => CHANNEL_NAMES[c]).join(' then '));
+      // Read the risk at click time: this card can outlive many re-renders, and the judge must see the latest pattern.
+      runJudge(router.contact(conv.id) ?? risk, [conv.userName, firstName(conv.contactName)], conv.channels.map((c) => CHANNEL_NAMES[c]).join(' then '));
     return;
   }
   if (j.phase === 'running') {

@@ -1,0 +1,12 @@
+{
+"s1": "Margaret is seventy-one. In September, a kind man called Mark emailed her. Three weeks later, he was asking her for fifteen hundred dollars, in crypto. Not one of his messages looked dangerous on its own. The danger was the pattern, and the pattern took weeks. That's a long con.",
+"s2": "A spam filter reads one message. Longcon reads the whole conversation, and maps it onto the arc of a long con: getting close, cutting you off, the story, and then, asking for money. In twenty twenty-four, Americans over sixty reported losing nearly five billion dollars to fraud.",
+"s3": "Longcon is hybrid by design, built on Firebase AI Logic. Every message is checked on the device: first an instant keyword check, then Gemini Nano labels it privately, for twelve warning signs. The cloud is only used for a second opinion, and only when you ask.",
+"s4": "Here's the demo. This laptop can't run Gemini Nano, and Longcon says so. There's no silent fallback: the quick check keeps running, and it asks before any message goes to Google. For this recording, we said yes, so every sign is labelled: checked by Google.",
+"s5": "Press play, and three weeks of messages replay. Day one: an oil-rig engineer she can't verify, and very loving words, very soon. Then he moves her from email to Telegram. Then: don't tell your children. The arc fills up. By day five, Longcon is already warning Margaret, more than a week before Mark first asks her for money.",
+"s6": "When the money request comes, Longcon says it plainly, in big type, and it can read it aloud. Please don't send money, gift cards or codes. Talk to someone you trust first.",
+"s7": "Only now can Margaret ask for a second opinion. Gemini gets a redacted list of the warning signs, not the conversation, and she can see exactly what was sent. It comes back with a verdict, and three questions a real person could answer, and a scammer can't.",
+"s8": "Genuine conversations matter just as much. Margaret and James met online too, and talk every day. Longcon stays calm, because the long-con pattern isn't there.",
+"s9": "Anyone can check their own conversation. Paste a chat, or open a WhatsApp export. It's read right here in the browser, and nothing is uploaded unless you allow it.",
+"s10": "The same rules and risk engine are ported to Kotlin for Android, and both pass the same test vectors in C I. Longcon. Catch the long con, before the money goes."
+}

@@ -9,7 +9,7 @@ person in plain words, before the money goes.
 
 - **Try it:** https://longcon.web.app (demo at [/#/demo](https://longcon.web.app/#/demo)): replay six made-up conversations, or **check your own** (paste a chat or open a WhatsApp export; read on your device). Works without Nano via an opt-in cloud mode.
 - **How it works, limits, evidence:** https://longcon.web.app/#/about
-- **Video:** _link added at submission_
+- **Video:** _link added at submission_. It's a real headless-browser recording of the app on a laptop without Nano, so it shows the consented cloud route, with AI text-to-speech narration. Recorder: [`scripts/video/`](scripts/video).
 
 ## Hybrid inference: who does what
 
