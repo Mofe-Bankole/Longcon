@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build the public demo (no debug token) and deploy it to Firebase Hosting.
 # First time: npx firebase-tools login
+# Preview (never touches the live site): bash scripts/deploy-web.sh --preview <name>  → a temporary *.web.app URL
 set -euo pipefail
 cd "$(dirname "$0")/.."
 pnpm --filter @longcon/web exec vite build --mode hosting
@@ -24,4 +25,8 @@ if [ -n "$pub" ]; then
   fi
   echo "NOTE: shipping the public demo App Check token. Revoke it in Firebase after judging." >&2
 fi
-npx --yes firebase-tools@14 deploy --only hosting
+if [ "${1:-}" = "--preview" ]; then
+  npx --yes firebase-tools@14 hosting:channel:deploy "${2:?usage: --preview <name>}" --expires 30d
+else
+  npx --yes firebase-tools@14 deploy --only hosting
+fi
