@@ -149,7 +149,6 @@
 .pv__grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; max-width: 1120px; margin: 56px auto 0; text-align: left; }
 .pv__panel { border-radius: 24px; padding: 28px; border: 1px solid var(--line); background: var(--surface); }
 .pv__panel--device { border: 2px dashed color-mix(in srgb, var(--route-on-device) 55%, var(--line)); }
-.pv__panel--cloud { border: 2px solid color-mix(in srgb, var(--route-in-cloud) 45%, var(--line)); }
 .pv__label { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-weight: 700; font-size: 1rem; }
 .pv__panel--device .pv__label { color: var(--route-on-device); }
 .pv__panel--cloud .pv__label { color: var(--route-in-cloud); }
@@ -178,13 +177,30 @@
 .hy2__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); font-weight: 700; font-size: 1rem; }
 .hy2__step--nano { border: 2px solid var(--route-on-device); }
 .hy2__step--nano .hy2__n { background: var(--route-on-device); color: #fff; }
-.hy2__step--cloud { border: 2px dashed var(--route-in-cloud); }
 .hy2__step--cloud .hy2__n { background: var(--route-in-cloud); color: #fff; }
 .hy2__zones { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; max-width: 1120px; margin: 14px auto 36px; }
 .hy2__zone { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px; border-radius: 999px; font-size: 0.9rem; font-weight: 700; }
 .hy2__zone svg { width: 18px; height: 18px; }
 .hy2__zone--device { color: var(--route-on-device); background: color-mix(in srgb, var(--route-on-device) 10%, transparent); }
 .hy2__zone--cloud { color: var(--route-in-cloud); background: color-mix(in srgb, var(--route-in-cloud) 10%, transparent); }
+
+/* Google glow: everything that involves Google's cloud wears Google's colours */
+@property --g-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.pv__panel--cloud, .hy2__step--cloud, .hy2__zone--cloud {
+  --g-fill: var(--surface);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--g-fill), var(--g-fill)) padding-box,
+    conic-gradient(from var(--g-angle), #4285f4, #ea4335, #fbbc05, #34a853, #4285f4) border-box;
+  box-shadow:
+    -10px -8px 28px -10px rgb(66 133 244 / 0.55),
+    10px -8px 28px -10px rgb(234 67 53 / 0.45),
+    10px 10px 28px -10px rgb(251 188 5 / 0.5),
+    -10px 10px 28px -10px rgb(52 168 83 / 0.5);
+  animation: g-spin 6s linear infinite;
+}
+.hy2__zone--cloud { --g-fill: color-mix(in srgb, var(--route-in-cloud) 8%, var(--paper)); box-shadow: 0 0 18px -6px rgb(66 133 244 / 0.6); }
+@keyframes g-spin { to { --g-angle: 360deg; } }
 
 /* Dark band */
 .lp-band { background: var(--lp-band-bg); color: var(--lp-band-ink); text-align: center; padding: 120px clamp(16px, 5vw, 48px); }
